@@ -2278,7 +2278,14 @@ const noScroll=()=>{ if(scrollX||scrollY) scrollTo(0,0); if(document.body.scroll
 window.addEventListener('scroll',noScroll); document.body.addEventListener('scroll',noScroll);
 loadLocal(); applyTheme(); setStatus('local'); getDL();
 txList(); ssList(); ntRenderBooks(); ntRenderList();
-(()=>{ const h=location.hash.slice(1); go(VIEWS.includes(h)?h:'start'); })();
+// Text aus einem anderen Programm (z. B. Bayazit Studio) übernehmen: #import=<JSON {titel, text}>, nur im Adress-Anker, wird nie an einen Server geschickt
+function importAusLink(){ const h=location.hash; if(!h.startsWith('#import=')) return false; let d; try{ d=JSON.parse(decodeURIComponent(h.slice(8))); }catch(e){ return false; }
+ const titel=String((d&&d.titel)||'Import.txt').slice(0,120), text=String((d&&d.text)||'');
+ let it=codeItems().find(i=>!i.deleted&&i.title===titel&&i.content===text);
+ if(!it){ it={id:uid(),type:'code',title:titel,content:text,eol:'\r\n',enc:'UTF-8',bom:false,mode:'text',dirty:false,created:Date.now()}; saveItem(it,true); }
+ try{ history.replaceState(null,'','#editor'); }catch(e){}
+ ED.cur=it.id; go('editor'); edOpen(it.id); try{ toast('Text aus dem Bayazit Studio geöffnet'); }catch(e){} return true; }
+(()=>{ if(importAusLink()) return; const h=location.hash.slice(1); go(VIEWS.includes(h)?h:'start'); })();
 initCloud();
 </script>
 </body>
