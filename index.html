@@ -281,6 +281,38 @@ body[data-acc=editor]{--acc:var(--violet)}
 [data-theme=light] .jv.s{color:#be185d}[data-theme=light] .jv.n{color:#15803d}[data-theme=light] .jv.b{color:#7c3aed}
 .jmsg{padding:30px;color:var(--muted);text-align:center}
 .jmsg b{color:var(--red)}
+
+/* Suche wie Notepad++ */
+.esearch.open{flex-direction:column;align-items:stretch;gap:6px}
+.esrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#edFind{width:300px}
+.esearch select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 6px;outline:none;font-size:12.5px;color:var(--text)}
+.esearch .sep2{width:1px;height:22px;background:var(--line2)}
+.mkdot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.eres{resize:none;position:relative}
+.eres .erh{position:sticky;top:0;height:6px;margin-bottom:-6px;cursor:ns-resize;z-index:3;background:transparent}
+.eres .erh:hover{background:color-mix(in srgb,var(--acc) 40%,transparent)}
+.eres .h .ra{display:flex;gap:6px;align-items:center}
+.eres .h .ra .btn{padding:4px 10px;font-size:12px}
+.rg{border-bottom:1px solid var(--line)}
+.rgh{display:block;width:100%;text-align:left;border:0;background:color-mix(in srgb,var(--acc) 10%,var(--panel));color:var(--acc);font:700 12.5px var(--mono);padding:6px 12px}
+.rgh span{color:var(--muted);font-weight:500}
+.rg:not(.open) .rgb{display:none}
+.rfh{display:block;width:100%;text-align:left;border:0;background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);font:600 12px var(--mono);padding:4px 12px 4px 22px}
+.rfh b{color:var(--muted);font-weight:500}
+.eres button.r{padding:3px 12px 3px 34px}
+.eres button.r .l{color:var(--amber);min-width:110px;text-align:left}
+.eres button.r .t{overflow:hidden;text-overflow:ellipsis}
+.eres button.r.cur{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.eres mark{background:rgba(255,212,59,.55);color:inherit}
+.CodeMirror-gutter.edBm{width:16px;cursor:pointer}
+.CodeMirror-gutter.edBm:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.bm-dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin:5px 0 0 3px;box-shadow:0 0 6px var(--acc)}
+.bm-line{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.cm-mk1{background:rgba(255,212,59,.75)}.cm-mk2{background:rgba(105,219,124,.7)}.cm-mk3{background:rgba(116,192,252,.75)}.cm-mk4{background:rgba(255,168,168,.8)}.cm-mk5{background:rgba(208,191,255,.8)}
+.cm-mk1,.cm-mk2,.cm-mk3,.cm-mk4,.cm-mk5,.cm-mk1 *,.cm-mk2 *,.cm-mk3 *,.cm-mk4 *,.cm-mk5 *{color:#111!important;border-radius:2px}
+.cm-smart{background:rgba(34,197,94,.28);box-shadow:0 0 0 1px rgba(34,197,94,.55);border-radius:2px}
+#edTailInd.on{font-weight:700}
 /* CodeMirror (Grundgerüst) */
 .CodeMirror{position:relative;overflow:hidden;height:100%;background:var(--grid);color:var(--text);font:13px/1.6 var(--mono);direction:ltr}
 .CodeMirror-lines{padding:6px 0;cursor:text;min-height:1px}
@@ -908,6 +940,23 @@ html{overflow:hidden}
       <span class="sep"></span>
       <button class="tx" data-ed="search" title="Suchen &amp; Ersetzen (Strg+F)"><i data-ic="search" data-s="15"></i>Suchen</button>
       <button class="tx" data-ed="goto" title="Gehe zu Zeile (Strg+G)">Gehe zu Zeile</button>
+      <div class="dd"><button class="tx" title="Lesezeichen wie in Notepad++">Lesezeichen ▾</button>
+        <div class="menu">
+          <button data-ed="bmToggle">Lesezeichen setzen/entfernen (Strg+F2)</button>
+          <button data-ed="bmNext">Nächstes Lesezeichen (F2)</button>
+          <button data-ed="bmPrev">Vorheriges Lesezeichen (Umschalt+F2)</button>
+          <hr>
+          <button data-ed="bmSearch">Lesezeichen bei allen Suchtreffern setzen</button>
+          <button data-ed="bmInvert">Lesezeichen umkehren</button>
+          <button data-ed="bmClear">Alle Lesezeichen entfernen</button>
+          <hr>
+          <button data-ed="bmCopy">Zeilen mit Lesezeichen kopieren</button>
+          <button data-ed="bmNew">Zeilen mit Lesezeichen als neue Datei</button>
+          <button data-ed="bmDel">Zeilen mit Lesezeichen löschen</button>
+          <button data-ed="bmDelOthers">Zeilen ohne Lesezeichen löschen</button>
+          <div class="hint">Tipp: Klick links neben die Zeilennummer setzt ein Lesezeichen.</div>
+        </div>
+      </div>
       <span class="sep"></span>
       <div class="dd"><button class="tx">Zeilen ▾</button>
         <div class="menu">
@@ -952,7 +1001,11 @@ html{overflow:hidden}
           <button data-ed="bigger">Schrift größer</button>
           <button data-ed="smaller">Schrift kleiner</button>
           <hr>
-          <button data-ed="results">Trefferliste ein/aus</button>
+          <button data-ed="results">Suchergebnisse ein/aus</button>
+          <button data-ed="smart">Gleiche Wörter hervorheben an/aus</button>
+          <hr>
+          <button data-ed="tail">Datei beobachten an/aus (wie tail -f)</button>
+          <button data-ed="reload">Von Festplatte neu laden</button>
         </div>
       </div>
       <span style="flex:1"></span>
@@ -960,19 +1013,43 @@ html{overflow:hidden}
     </div>
     <div class="etabs" id="edTabs"></div>
     <div class="esearch" id="edSearch">
-      <input type="text" id="edFind" placeholder="Suchen …" autocomplete="off" spellcheck="false">
-      <button class="btn sm" data-ed="prev" title="Vorheriger Treffer (Umschalt+F3)">↑</button>
-      <button class="btn sm" data-ed="next" title="Nächster Treffer (F3)">↓</button>
-      <input type="text" id="edRepl" placeholder="Ersetzen durch …" autocomplete="off" spellcheck="false">
-      <button class="btn sm" data-ed="repl">Ersetzen</button>
-      <button class="btn sm" data-ed="replAll">Alle ersetzen</button>
-      <button class="btn sm" data-ed="findAll" title="In allen geöffneten Dateien suchen">In allen Dateien</button>
-      <label class="o"><input type="checkbox" id="edCase"> Groß/klein</label>
-      <label class="o"><input type="checkbox" id="edWord"> Ganzes Wort</label>
-      <label class="o" title="z. B. ^Fehler.*$ oder \d+ – im Ersetzen-Feld $1 für Gruppen, \n für Zeilenumbruch"><input type="checkbox" id="edRegex"> Regulärer Ausdruck</label>
-      <label class="o"><input type="checkbox" id="edInSel"> Nur Markierung</label>
-      <span class="cnt" id="edCount"></span>
-      <button class="ib" data-ed="search" title="Schließen (Esc)" style="height:28px;min-width:28px">✕</button>
+      <div class="esrow">
+        <input type="text" id="edFind" list="edHist" placeholder="Suchen …  (Enter = weiter, Alt+Enter = alle auflisten)" autocomplete="off" spellcheck="false">
+        <datalist id="edHist"></datalist>
+        <button class="btn sm" data-ed="prev" title="Vorheriger Treffer (Umschalt+F3)">↑</button>
+        <button class="btn sm" data-ed="next" title="Nächster Treffer (F3)">↓</button>
+        <button class="btn sm" data-ed="count" title="Treffer zählen">Zählen</button>
+        <button class="btn sm" data-ed="findDoc" title="Alle Treffer im aktuellen Dokument unten auflisten (Alt+Enter)">Alle im Dokument</button>
+        <button class="btn sm" data-ed="findAll" title="Alle Treffer in allen geöffneten Dateien auflisten">Alle in offenen Dateien</button>
+        <button class="btn sm" data-ed="findDir" title="Alle Dateien eines Ordners am PC durchsuchen">In Ordner suchen …</button>
+        <div class="dd"><button class="btn sm" title="Alle Treffer farbig markieren">Markieren ▾</button>
+          <div class="menu">
+            <button data-ed="mark1"><span class="mkdot" style="background:#ffd43b"></span>Farbe 1 – Gelb</button>
+            <button data-ed="mark2"><span class="mkdot" style="background:#69db7c"></span>Farbe 2 – Grün</button>
+            <button data-ed="mark3"><span class="mkdot" style="background:#74c0fc"></span>Farbe 3 – Blau</button>
+            <button data-ed="mark4"><span class="mkdot" style="background:#ffa8a8"></span>Farbe 4 – Rot</button>
+            <button data-ed="mark5"><span class="mkdot" style="background:#d0bfff"></span>Farbe 5 – Lila</button>
+            <hr><label class="chkl" style="padding:4px 11px;margin:0"><input type="checkbox" id="edMarkBm"> Dabei Lesezeichen setzen</label>
+            <button data-ed="markClear">Alle Markierungen entfernen</button>
+          </div>
+        </div>
+        <span class="cnt" id="edCount"></span>
+        <span style="flex:1"></span>
+        <button class="ib" data-ed="search" title="Schließen (Esc)" style="height:28px;min-width:28px">✕</button>
+      </div>
+      <div class="esrow">
+        <input type="text" id="edRepl" placeholder="Ersetzen durch …" autocomplete="off" spellcheck="false">
+        <button class="btn sm" data-ed="repl" title="Treffer ersetzen und weitersuchen">Ersetzen</button>
+        <button class="btn sm" data-ed="replAll" title="Alle im Dokument ersetzen (Strg+Enter im Ersetzen-Feld)">Alle ersetzen</button>
+        <button class="btn sm" data-ed="replAllFiles" title="In allen geöffneten Dateien ersetzen">In allen offenen Dateien</button>
+        <span class="sep2"></span>
+        <label class="o" title="Suchmodus wie in Notepad++">Modus
+          <select id="edSMode"><option value="normal">Normal</option><option value="ext">Erweitert (\n, \r, \t, \0, \x…)</option><option value="regex">Regulärer Ausdruck</option></select></label>
+        <label class="o"><input type="checkbox" id="edCase"> Groß/klein</label>
+        <label class="o"><input type="checkbox" id="edWord"> Nur ganzes Wort</label>
+        <label class="o" title="Am Ende wieder oben weitersuchen"><input type="checkbox" id="edWrapS" checked> Umlaufen</label>
+        <label class="o"><input type="checkbox" id="edInSel"> Nur Markierung</label>
+      </div>
     </div>
     <div class="jbar" id="edJBar">
       <button class="jt on" data-jv="tree">JSON</button><button class="jt" data-jv="raw">Rohdaten</button>
@@ -992,7 +1069,7 @@ html{overflow:hidden}
     </div>
     <div class="eres" id="edRes"></div>
     <div class="statusbar">
-      <span id="edPos">–</span><span id="edLines"></span><span id="edSize"></span><span class="sp"></span>
+      <button class="sb" id="edTailInd" style="display:none;color:var(--green)"></button><span id="edPos">–</span><span id="edLines"></span><span id="edSize"></span><span class="sp"></span>
       <button class="sb" id="edEol" title="Zeilenende ändern"></button>
       <button class="sb" id="edEnc" title="Kodierung ändern"></button>
       <select id="edMode" title="Sprache / Farben"></select>
@@ -1606,10 +1683,11 @@ function loadCM(){ if(ED.ready) return ED.ready; ED.ready=(async()=>{ if(!window
 $('#edMode').innerHTML=MODES.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
 function edSaveOpt(){ lsSet('bo_ed',ED.opt); }
 function edCreate(){
- const keys={'Ctrl-F':()=>edShowSearch(false,true),'Cmd-F':()=>edShowSearch(false,true),'Ctrl-H':()=>edShowSearch(true,true),'F3':()=>edFind(false),'Shift-F3':()=>edFind(true),'Ctrl-G':()=>edGoto(),'Cmd-G':()=>edGoto(),'Ctrl-S':()=>edSave(false),'Cmd-S':()=>edSave(false),'Shift-Ctrl-S':()=>edSave(true),'Shift-Cmd-S':()=>edSave(true),'Ctrl-O':()=>edOpenFiles(),'Cmd-O':()=>edOpenFiles(),'Ctrl-D':cm=>dupLine(cm),'Cmd-D':cm=>dupLine(cm),'Shift-Ctrl-K':cm=>delLine(cm),'Shift-Cmd-K':cm=>delLine(cm),'Esc':()=>{ if($('#edSearch').classList.contains('open')) edShowSearch(false,false,true); },'Tab':cm=>{ if(cm.somethingSelected()&&cm.getSelection().includes('\n')) cm.indentSelection('add'); else cm.replaceSelection('\t'); },'Shift-Tab':cm=>cm.indentSelection('subtract')};
- ED.cm=CodeMirror($('#edHost'),{value:'',lineNumbers:ED.opt.nums,lineWrapping:ED.opt.wrap,matchBrackets:true,styleActiveLine:true,tabSize:4,indentUnit:4,indentWithTabs:true,undoDepth:1000,extraKeys:keys,spellcheck:false,autocorrect:false,autocapitalize:false});
+ const keys={'Ctrl-F':()=>edShowSearch(false,true),'Cmd-F':()=>edShowSearch(false,true),'Ctrl-H':()=>edShowSearch(true,true),'F3':()=>edFind(false),'Shift-F3':()=>edFind(true),'Ctrl-G':()=>edGoto(),'Cmd-G':()=>edGoto(),'Ctrl-S':()=>edSave(false),'Cmd-S':()=>edSave(false),'Shift-Ctrl-S':()=>edSave(true),'Shift-Cmd-S':()=>edSave(true),'Ctrl-O':()=>edOpenFiles(),'Cmd-O':()=>edOpenFiles(),'Ctrl-D':cm=>dupLine(cm),'Cmd-D':cm=>dupLine(cm),'Shift-Ctrl-K':cm=>delLine(cm),'Shift-Cmd-K':cm=>delLine(cm),'Esc':()=>{ if($('#edSearch').classList.contains('open')) edShowSearch(false,false,true); },'Tab':cm=>{ if(cm.somethingSelected()&&cm.getSelection().includes('\n')) cm.indentSelection('add'); else cm.replaceSelection('\t'); },'Shift-Tab':cm=>cm.indentSelection('subtract'),'Ctrl-F2':()=>bmCmd('bmToggle'),'Cmd-F2':()=>bmCmd('bmToggle'),'F2':()=>bmCmd('bmNext'),'Shift-F2':()=>bmCmd('bmPrev'),'Alt-Enter':()=>edFindDoc()};
+ ED.cm=CodeMirror($('#edHost'),{value:'',lineNumbers:ED.opt.nums,lineWrapping:ED.opt.wrap,matchBrackets:true,styleActiveLine:true,tabSize:4,indentUnit:4,indentWithTabs:true,undoDepth:1000,extraKeys:keys,gutters:['edBm','CodeMirror-linenumbers'],spellcheck:false,autocorrect:false,autocapitalize:false});
  const w=ED.cm.getWrapperElement(); w.style.height='100%'; w.style.fontSize=ED.opt.size+'px';
- ED.cm.on('change',edOnChange); ED.cm.on('cursorActivity',edStatusSoon);
+ ED.cm.on('change',edOnChange); ED.cm.on('cursorActivity',()=>{ edStatusSoon(); edSmartSoon(); });
+ ED.cm.on('gutterClick',(cm,line,g)=>{ if(g==='edBm'||g==='CodeMirror-linenumbers'&&false){ bmSet(line,!bmHas(line)); bmSaveSoon(); } });
 }
 async function edEnsure(){
  edTabs();
@@ -1624,7 +1702,7 @@ function edOpen(id){
  ED.swapping=true; ED.cm.swapDoc(ED.docs[id]); ED.swapping=false;
  $('#edEmpty').style.display='none'; $('#edHost').style.visibility='';
  if(it.big&&!ED.docs[id].getValue()) toast('Diese Datei war zu groß zum Zwischenspeichern – bitte erneut öffnen');
- edTabs(); edStatus(); edSizeNow(); edViewUpdate(); if($('#edSearch').classList.contains('open')) edHLSoon();
+ bmRestore(it); edTailUI(); edSmart(); edTabs(); edStatus(); edSizeNow(); edViewUpdate(); if($('#edSearch').classList.contains('open')) edHLSoon();
  setTimeout(()=>{ ED.cm.refresh(); if(CUR==='editor'&&!$('#modal').classList.contains('open')) ED.cm.focus(); },30);
 }
 function edTabs(){ const list=codeItems(); const el=$('#edTabs'); if(!el)return; el.innerHTML=list.map(i=>`<button class="etab ${i.id===ED.cur?'on':''}" data-etab="${i.id}" title="${esc(i.title)}${i.dirty?' – nicht gespeichert':''}&#10;Doppelklick: umbenennen"><span>${esc(i.title)}</span>${i.dirty?'<b class="dot">●</b>':''}<i data-eclose="${i.id}" title="Schließen">×</i></button>`).join('')+'<button class="etab add" data-new="code" title="Neue Datei">+</button>'; }
@@ -1668,7 +1746,7 @@ async function edSave(as){
  if(as){ const n=await ask('Speichern unter','Dateiname',it.title); if(!n) return; it.title=n; }
  if(await download(it.title,data)){ it.dirty=false; saveItem(it); }
 }
-async function edClose(id){
+async function edClose(id){ if(ED.tail&&ED.tail.id===(id||ED.cur)){ clearInterval(ED.tail.t); ED.tail=null; setTimeout(edTailUI,0); }
  id=id||ED.cur; const it=Store.items[id]; if(!it)return;
  const txt=ED.docs[id]?ED.docs[id].getValue():(it.content||'');
  if(it.dirty&&txt){ const r=await dialog({title:'Datei schließen?',body:`<p>„${esc(it.title)}“ wurde geändert und noch nicht gespeichert.</p>`,ok:'Ohne Speichern schließen',danger:true}); if(!r) return; }
@@ -1691,8 +1769,6 @@ $('#edEnc').onclick=async()=>{ const it=curCode(); if(!it)return; const cur=it.e
  if(r.re&&raw&&ED.docs[it.id]){ let t=r.e==='1252'?new TextDecoder('windows-1252').decode(raw):new TextDecoder('utf-8').decode(raw); if(t.charCodeAt(0)===0xFEFF) t=t.slice(1); ED.docs[it.id].setValue(t.replace(/\r\n?/g,'\n')); toast('Neu eingelesen als '+it.enc); } else { it.dirty=true; }
  saveItem(it); edStatus(); };
 /* Suchen & Ersetzen */
-function edQuery(){ const q=$('#edFind').value; if(!q) return null; let src=$('#edRegex').checked?q:q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); if($('#edWord').checked) src='\\b(?:'+src+')\\b'; try{ return new RegExp(src,'gm'+($('#edCase').checked?'':'i')); }catch(e){ return 'bad'; } }
-function edRepl(){ const r=$('#edRepl').value; return $('#edRegex').checked?r.replace(/\\n/g,'\n').replace(/\\t/g,'\t'):r; }
 function edShowSearch(replace,open,close){ if(JT.on&&!close) edSetView('raw'); const p=$('#edSearch'); const isOpen=p.classList.contains('open'); if(close||(!open&&isOpen)){ p.classList.remove('open'); if(ED.ov&&ED.cm){ ED.cm.removeOverlay(ED.ov); ED.ov=null; } if(ED.cm) ED.cm.focus(); return; } p.classList.add('open'); if(ED.cm&&ED.cm.somethingSelected()){ const s=ED.cm.getSelection(); if(s&&!s.includes('\n')&&s.length<200) $('#edFind').value=s; } const f=$('#edFind'), r=$('#edRepl'); if(replace&&f.value){ r.focus(); r.select(); } else { f.focus(); f.select(); } edHighlight(); }
 let edHLT=0; function edHLSoon(){ clearTimeout(edHLT); edHLT=setTimeout(edHighlight,200); }
 function edHighlight(){ const cm=ED.cm; if(!cm)return; if(ED.ov){ cm.removeOverlay(ED.ov); ED.ov=null; } const re=edQuery(); $('#edFind').classList.toggle('bad',re==='bad'); if(!re||re==='bad'||!curCode()){ $('#edCount').textContent=re==='bad'?'Fehler im Ausdruck':''; return; }
@@ -1704,28 +1780,137 @@ function edHighlight(){ const cm=ED.cm; if(!cm)return; if(ED.ov){ cm.removeOverl
 function edMatch(text,re,from,rev){ let m, last=null; re.lastIndex=0;
  if(!rev){ re.lastIndex=from; while((m=re.exec(text))){ if(!m[0].length){ re.lastIndex++; continue; } return m; } return null; }
  while((m=re.exec(text))){ if(!m[0].length){ re.lastIndex++; continue; } if(m.index+m[0].length>from&&m.index>=from) break; if(m.index<from) last=m; else break; } return last; }
-function edFind(rev){ const cm=ED.cm; if(!cm||!curCode())return false; const re=edQuery(); if(!re){ edShowSearch(false,true); return false; } if(re==='bad'){ toast('Fehler im regulären Ausdruck'); return false; }
- const text=cm.getValue(); const from=cm.indexFromPos(rev?cm.getCursor('from'):cm.getCursor('to'));
- let m=edMatch(text,re,from,rev);
- if(!m){ m=edMatch(text,re,rev?text.length+1:0,rev); if(m) toast('Suche am '+(rev?'Ende':'Anfang')+' fortgesetzt'); }
- if(!m){ $('#edCount').textContent='Keine Treffer'; return false; }
- const a=cm.posFromIndex(m.index), b=cm.posFromIndex(m.index+m[0].length); cm.setSelection(a,b); cm.scrollIntoView({from:a,to:b},120); return true; }
-function edReplaceOne(){ const cm=ED.cm; if(!cm||!curCode())return; const re=edQuery(); if(!re||re==='bad')return; const one=new RegExp('^(?:'+re.source+')$',re.flags.replace('g','')); const sel=cm.getSelection(); if(sel&&one.test(sel)){ const rp=edRepl(); cm.replaceSelection($('#edRegex').checked?sel.replace(one,rp):rp,'end'); } edFind(false); }
+function edReplaceOne(){ const cm=ED.cm; if(!cm||!curCode())return; const re=edQuery(); if(!re||re==='bad')return; const one=new RegExp('^(?:'+re.source+')$',re.flags.replace('g','')); const sel=cm.getSelection(); if(sel&&one.test(sel)){ const rp=edRepl(); cm.replaceSelection(isRx()?sel.replace(one,rp):rp,'end'); } edFind(false); }
 function edReplaceAll(){ const cm=ED.cm; if(!cm||!curCode())return; const re=edQuery(); if(!re){ toast('Bitte einen Suchbegriff eingeben'); return; } if(re==='bad')return; const inSel=$('#edInSel').checked&&cm.somethingSelected(); const src=inSel?cm.getSelection():cm.getValue(); let n=0; re.lastIndex=0; let m; while((m=re.exec(src))){ if(!m[0].length){ re.lastIndex++; continue; } n++; } if(!n){ toast('Nichts gefunden'); return; }
- const rp=edRepl(); const out=$('#edRegex').checked?src.replace(re,rp):src.replace(re,()=>rp);
+ const rp=edRepl(); const out=isRx()?src.replace(re,rp):src.replace(re,()=>rp);
  if(inSel) cm.replaceSelection(out,'around'); else { const last=cm.lastLine(); cm.replaceRange(out,{line:0,ch:0},{line:last,ch:cm.getLine(last).length},'+replaceAll'); }
  toast(n.toLocaleString('de-DE')+'× ersetzt'); edHighlight(); }
 function edDocText(it){ return ED.docs[it.id]?ED.docs[it.id].getValue():(ED.pending[it.id]!=null?ED.pending[it.id]:(it.content||'')); }
-function edFindAll(){ const re=edQuery(); if(!re){ toast('Bitte einen Suchbegriff eingeben'); edShowSearch(false,true); return; } if(re==='bad'){ toast('Fehler im regulären Ausdruck'); return; }
- const res=[]; let files=0; const r1=new RegExp(re.source,re.flags.replace('g','').replace('m',''));
- codeItems().forEach(it=>{ const lines=edDocText(it).split('\n'); let hit=false; for(let i=0;i<lines.length&&res.length<3000;i++){ if(r1.test(lines[i])){ res.push({id:it.id,t:it.title,l:i,s:lines[i]}); hit=true; } } if(hit) files++; });
- const mark=t=>{ const r2=new RegExp(re.source,re.flags.replace('m','')); let h='',last=0,m; while((m=r2.exec(t))){ if(!m[0].length){ r2.lastIndex++; continue; } h+=esc(t.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>'; last=m.index+m[0].length; } return h+esc(t.slice(last)); };
- const box=$('#edRes'); box.classList.add('open');
- box.innerHTML=`<div class="h"><span>${res.length.toLocaleString('de-DE')}${res.length>=3000?'+':''} Treffer in ${files} von ${codeItems().length} Datei(en)</span><button class="ib" data-ed="results" title="Schließen" style="height:26px;min-width:26px">✕</button></div>`+(res.length?res.map(r=>`<button class="r" data-hit="${r.id}" data-line="${r.l}"><span class="f">${esc(r.t)}</span><span class="l">${r.l+1}</span><span>${mark(r.s.length>400?r.s.slice(0,400):r.s)}</span></button>`).join(''):'<div class="empty">Nichts gefunden</div>'); }
-$('#edRes').addEventListener('click',e=>{ const b=e.target.closest('[data-hit]'); if(!b)return; const id=b.dataset.hit, line=+b.dataset.line; if(id!==ED.cur) edOpen(id); setTimeout(()=>{ const cm=ED.cm; if(!cm)return; const re=edQuery(); let from={line,ch:0},to={line,ch:0}; if(re&&re!=='bad'){ const r1=new RegExp(re.source,re.flags.replace('g','').replace('m','')); const m=r1.exec(cm.getLine(line)||''); if(m){ from={line,ch:m.index}; to={line,ch:m.index+m[0].length}; } } cm.setSelection(from,to); cm.scrollIntoView({from,to},cm.getScrollInfo().clientHeight/3); cm.focus(); },50); });
+/* ============ Editor: Suche wie Notepad++ ============ */
+const sMode=()=>$('#edSMode').value;
+const isRx=()=>sMode()==='regex';
+function unEsc(s){ return s.replace(/\\(n|r|t|0|\\|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})/g,(m,c)=>c==='n'?'\n':c==='r'?'\r':c==='t'?'\t':c==='0'?'\0':c==='\\'?'\\':String.fromCharCode(parseInt(c.slice(1),16))).replace(/\r\n/g,'\n').replace(/\r/g,'\n'); }
+function edQuery(){ let q=$('#edFind').value; if(!q) return null; let src;
+ if(isRx()) src=q; else { if(sMode()==='ext') q=unEsc(q); src=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+ const fl='gm'+($('#edCase').checked?'':'i');
+ if($('#edWord').checked){ try{ return new RegExp('(?<![\\p{L}\\p{N}_])(?:'+src+')(?![\\p{L}\\p{N}_])',fl+'u'); }catch(e){ src='\\b(?:'+src+')\\b'; } }
+ try{ return new RegExp(src,fl); }catch(e){ return 'bad'; } }
+function edRepl(){ const r=$('#edRepl').value; if(isRx()) return r.replace(/\\n/g,'\n').replace(/\\t/g,'\t'); if(sMode()==='ext') return unEsc(r); return r; }
+const lineRe=re=>new RegExp(re.source,re.flags.replace('g','').replace('m',''));
+/* Suchverlauf */
+let EDH=lsGet('bo_edhist',[])||[];
+function edHistRender(){ const d=$('#edHist'); if(d) d.innerHTML=EDH.map(x=>`<option value="${esc(x)}">`).join(''); }
+function edHistAdd(){ const q=$('#edFind').value; if(!q) return; EDH=[q,...EDH.filter(x=>x!==q)].slice(0,20); lsSet('bo_edhist',EDH); edHistRender(); }
+edHistRender();
+/* Weitersuchen mit „Umlaufen“ */
+function edFind(rev){ const cm=ED.cm; if(!cm||!curCode())return false; const re=edQuery(); if(!re){ edShowSearch(false,true); return false; } if(re==='bad'){ toast('Fehler im regulären Ausdruck'); return false; }
+ edHistAdd(); const text=cm.getValue(); const from=cm.indexFromPos(rev?cm.getCursor('from'):cm.getCursor('to'));
+ let m=edMatch(text,re,from,rev);
+ if(!m&&$('#edWrapS').checked){ m=edMatch(text,re,rev?text.length+1:0,rev); if(m) toast('Suche am '+(rev?'Ende':'Anfang')+' fortgesetzt'); }
+ if(!m){ $('#edCount').textContent=$('#edWrapS').checked?'Keine Treffer':(rev?'Anfang':'Ende')+' erreicht'; return false; }
+ const a=cm.posFromIndex(m.index), b=cm.posFromIndex(m.index+m[0].length); cm.setSelection(a,b); cm.scrollIntoView({from:a,to:b},120); return true; }
+function scanText(text,re){ const r1=lineRe(re), hits=[]; const lines=text.split(/\r?\n/); for(let i=0;i<lines.length;i++){ const m=r1.exec(lines[i]); if(m){ hits.push({l:i,c:m.index,n:m[0].length,s:lines[i].length>600?lines[i].slice(0,600):lines[i]}); if(hits.length>=20000) break; } } return hits; }
+/* Trefferliste (wie „Suchergebnisse“ in Notepad++) */
+const RES={groups:[],h:lsGet('bo_resh',240)||240};
+function resAdd(g){ RES.groups.forEach(x=>x.open=false); g.open=true; RES.groups.unshift(g); if(RES.groups.length>10) RES.groups.length=10; resRender(); }
+function resMark(t,src,flags){ const r=new RegExp(src,flags.replace('m','')); let h='',last=0,m,n=0; while((m=r.exec(t))&&n<50){ if(!m[0].length){ r.lastIndex++; continue; } h+=esc(t.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>'; last=m.index+m[0].length; n++; } return h+esc(t.slice(last)); }
+function resRender(){ const box=$('#edRes'); box.classList.add('open'); box.style.height=RES.h+'px'; box.style.maxHeight='none';
+ const head=`<div class="erh" title="Zum Vergrößern ziehen"></div><div class="h"><span>Suchergebnisse</span><span class="ra"><button class="btn sm" data-rs="copy" title="Treffer der geöffneten Suche kopieren">Kopieren</button><button class="btn sm" data-rs="newfile" title="Trefferzeilen als neue Datei öffnen">Als neue Datei</button><button class="btn sm" data-rs="clear">Leeren</button><button class="ib" data-rs="close" title="Schließen" style="height:26px;min-width:26px">✕</button></span></div>`;
+ if(!RES.groups.length){ box.innerHTML=head+'<div class="empty">Noch keine Suche – nutze „Alle im Dokument“, „Alle in offenen Dateien“ oder „In Ordner suchen“.</div>'; return; }
+ box.innerHTML=head+RES.groups.map((g,gi)=>{ let shown=0;
+  const body=g.open?g.files.map((f,fi)=>`<div class="rf${f.closed?' shut':''}"><button class="rfh" data-rf="${gi}:${fi}">${f.closed?'▸':'▾'} ${esc(f.path||f.title)} <b>(${f.hits.length.toLocaleString('de-DE')} Treffer)</b></button><div class="rfb">${f.closed?'':f.hits.map((h,k)=>{ if(++shown>4000) return ''; return `<button class="r" data-g="${gi}" data-f="${fi}" data-k="${k}"><span class="l">Zeile ${(h.l+1).toLocaleString('de-DE')}:</span><span class="t">${resMark(h.s,g.src,g.flags)}</span></button>`; }).join('')}</div></div>`).join('')+(shown>4000?'<div class="empty">… nur die ersten 4.000 Zeilen werden angezeigt – mit „Als neue Datei“ bekommst du alle.</div>':''):'';
+  return `<div class="rg${g.open?' open':''}"><button class="rgh" data-rgi="${gi}">${g.open?'▾':'▸'} Suche „${esc(g.q)}“ <span>(${g.total.toLocaleString('de-DE')} Treffer in ${g.files.length} von ${g.searched} ${g.searched===1?'Datei':'Dateien'} · ${esc(g.scope)}${g.modeLbl?' · '+g.modeLbl:''})</span></button><div class="rgb">${body}</div></div>`; }).join(''); }
+function resGroup(scope,files,searched){ const re=edQuery(); return {q:$('#edFind').value,src:re.source,flags:re.flags,scope,files,searched,total:files.reduce((a,f)=>a+f.hits.length,0),modeLbl:[$('#edCase').checked?'Groß/klein':'',$('#edWord').checked?'ganzes Wort':'',isRx()?'Regex':sMode()==='ext'?'erweitert':''].filter(Boolean).join(', ')}; }
+function needRe(){ const re=edQuery(); if(!re){ toast('Bitte einen Suchbegriff eingeben'); edShowSearch(false,true); return null; } if(re==='bad'){ toast('Fehler im regulären Ausdruck'); return null; } edHistAdd(); return re; }
+function edFindDoc(){ const it=curCode(); if(!it||!ED.cm){ toast('Keine Datei geöffnet'); return; } const re=needRe(); if(!re) return; const hits=scanText(ED.cm.getValue(),re); resAdd(resGroup('aktuelles Dokument',hits.length?[{id:it.id,title:it.title,hits}]:[],1)); $('#edCount').textContent=hits.length.toLocaleString('de-DE')+' Zeilen mit Treffern'; }
+function edFindAll(){ const re=needRe(); if(!re) return; const files=[]; const all=codeItems(); all.forEach(it=>{ const hits=scanText(edDocText(it),re); if(hits.length) files.push({id:it.id,title:it.title,hits}); }); resAdd(resGroup('alle offenen Dateien',files,all.length)); }
+async function edFindDir(){ const re=needRe(); if(!re) return;
+ if(!window.showDirectoryPicker||inFrame()){ toast('„In Ordner suchen“ geht auf office.kompassapps.de oder mit der HTML-Datei in Chrome oder Edge – nicht in der Claude-Ansicht.'); return; }
+ let dir; try{ dir=await window.showDirectoryPicker({mode:'read'}); }catch(e){ return; }
+ const r=await dialog({title:'In Ordner suchen',body:`<p>Ordner: <b>${esc(dir.name)}</b> · Suche nach „${esc($('#edFind').value)}“</p><label class="fl">Dateitypen (mit Leerzeichen getrennt)<input name="f" value="${esc(lsGet('bo_edfilt','*.log *.txt *.ini *.csv *.xml *.json *.cfg'))}"></label><label class="chkl"><input type="checkbox" name="sub" checked> Unterordner mit durchsuchen</label>`,ok:'Suchen'}); if(!r) return;
+ lsSet('bo_edfilt',r.f); const pats=r.f.trim().split(/[\s;,]+/).filter(x=>x&&x!=='*.*'&&x!=='*').map(p=>new RegExp('^'+p.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$','i'));
+ const files=[]; let searched=0,total=0,stop=false; $('#edCount').textContent='Suche läuft …';
+ const walk=async(d,path,depth)=>{ for await (const [name,h] of d.entries()){ if(stop) return; if(h.kind==='directory'){ if(r.sub&&depth<10) await walk(h,path+name+'\\',depth+1); continue; } if(pats.length&&!pats.some(p=>p.test(name))) continue;
+   try{ const f=await h.getFile(); if(f.size>80*1024*1024) continue; const buf=new Uint8Array(await f.arrayBuffer()); if(buf.subarray(0,8000).includes(0)) continue; let t; try{ t=new TextDecoder('utf-8',{fatal:true}).decode(buf); }catch(e){ t=new TextDecoder('windows-1252').decode(buf); }
+    searched++; const hits=scanText(t,re); if(hits.length){ files.push({title:name,path:path+name,handle:h,hits}); total+=hits.length; } if(searched%10===0) $('#edCount').textContent=searched+' Dateien durchsucht …'; if(total>=50000) stop=true; }catch(e){} } };
+ try{ await walk(dir,dir.name+'\\',0); }catch(e){ toast('Ordner konnte nicht ganz gelesen werden'); }
+ resAdd(resGroup('Ordner „'+dir.name+'“',files,searched)); $('#edCount').textContent=total.toLocaleString('de-DE')+' Treffer in '+files.length+' Dateien';
+ if(stop) toast('Sehr viele Treffer – Suche nach 50.000 Treffern angehalten'); }
+async function resJump(g,f,k){ const G=RES.groups[g]; if(!G) return; const F=G.files[f], H=F.hits[k]; if(!F||!H) return;
+ if(F.id&&Store.items[F.id]&&!Store.items[F.id].deleted){ if(F.id!==ED.cur) edOpen(F.id); }
+ else if(F.handle){ try{ await edLoadFile(await F.handle.getFile(),F.handle); F.id=ED.cur; }catch(e){ toast('Datei konnte nicht geöffnet werden'); return; } }
+ else { toast('Diese Datei ist nicht mehr geöffnet'); return; }
+ setTimeout(()=>{ const cm=ED.cm; if(!cm) return; const line=Math.min(H.l,cm.lastLine()); const from={line,ch:H.c||0}, to={line,ch:(H.c||0)+(H.n||0)}; cm.setSelection(from,to); cm.scrollIntoView({from,to},cm.getScrollInfo().clientHeight/3); cm.focus(); $$('#edRes .r.cur').forEach(x=>x.classList.remove('cur')); const b=$(`#edRes .r[data-g="${g}"][data-f="${f}"][data-k="${k}"]`); if(b) b.classList.add('cur'); },60); }
+function resLines(G){ return G.files.flatMap(f=>f.hits.map(h=>(G.files.length>1?(f.path||f.title)+' ':'')+'Zeile '+(h.l+1)+': '+h.s)); }
+$('#edRes').addEventListener('click',e=>{ const b=e.target.closest('[data-rs],[data-rgi],[data-rf],.r'); if(!b) return;
+ if(b.dataset.rs){ const a=b.dataset.rs, G=RES.groups.find(x=>x.open)||RES.groups[0];
+  if(a==='close'){ $('#edRes').classList.remove('open'); return; } if(a==='clear'){ RES.groups=[]; resRender(); return; } if(!G){ toast('Keine Suchergebnisse'); return; }
+  if(a==='copy') copyText(resLines(G).join('\n'));
+  if(a==='newfile'){ const it={id:uid(),type:'code',title:'Treffer '+G.q.slice(0,30).replace(/[\\/:*?"<>|]/g,'')+'.txt',content:resLines(G).join('\n'),eol:'\r\n',enc:'UTF-8',bom:false,mode:'text',dirty:true,created:Date.now()}; saveItem(it,true); ED.cur=it.id; edOpen(it.id); toast('Trefferzeilen als neue Datei geöffnet'); }
+  return; }
+ if(b.dataset.rgi!=null){ const G=RES.groups[+b.dataset.rgi]; const was=G.open; RES.groups.forEach(x=>x.open=false); G.open=!was; resRender(); return; }
+ if(b.dataset.rf){ const [g,f]=b.dataset.rf.split(':').map(Number); const F=RES.groups[g].files[f]; F.closed=!F.closed; resRender(); return; }
+ resJump(+b.dataset.g,+b.dataset.f,+b.dataset.k); });
+$('#edRes').addEventListener('mousedown',e=>{ if(!e.target.classList.contains('erh')) return; e.preventDefault(); const y0=e.clientY, h0=$('#edRes').offsetHeight; const mv=ev=>{ RES.h=clamp(h0-(ev.clientY-y0),90,Math.round(innerHeight*.75)); $('#edRes').style.height=RES.h+'px'; }; const up=()=>{ window.removeEventListener('mousemove',mv); window.removeEventListener('mouseup',up); lsSet('bo_resh',RES.h); if(ED.cm) ED.cm.refresh(); }; window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up); });
+/* In allen offenen Dateien ersetzen */
+async function edReplaceAllFiles(){ const re=needRe(); if(!re) return; const rp=edRepl(); const list=codeItems(); let n=0,files=0; const plan=[];
+ list.forEach(it=>{ const t=edDocText(it); let c=0,m; re.lastIndex=0; while((m=re.exec(t))){ if(!m[0].length){ re.lastIndex++; continue; } c++; } if(c){ plan.push([it,t,c]); n+=c; } });
+ if(!n){ toast('Nichts gefunden'); return; }
+ if(!(await dialog({title:'In allen offenen Dateien ersetzen',body:`<p>„${esc($('#edFind').value)}“ wird <b>${n.toLocaleString('de-DE')}×</b> in <b>${plan.length}</b> ${plan.length===1?'Datei':'Dateien'} durch „${esc($('#edRepl').value)}“ ersetzt.</p><p class="small mut">Rückgängig geht danach in jeder Datei mit Strg+Z.</p>`,ok:'Alle ersetzen'}))) return;
+ plan.forEach(([it,t])=>{ const out=isRx()?t.replace(re,rp):t.replace(re,()=>rp); if(!ED.docs[it.id]) ED.docs[it.id]=CodeMirror.Doc(t,modeSpec(it.mode)); const d=ED.docs[it.id]; const last=d.lastLine(); d.replaceRange(out,{line:0,ch:0},{line:last,ch:d.getLine(last).length},'+replaceAll'); it.dirty=true; edPersist(it.id); files++; });
+ edTabs(); edHighlight(); toast(n.toLocaleString('de-DE')+'× ersetzt in '+files+' Dateien'); }
+/* Markieren in 5 Farben */
+function edMark(style){ const cm=ED.cm; if(!cm||!curCode()){ toast('Keine Datei geöffnet'); return; } const re=needRe(); if(!re) return; const doc=cm.getDoc(); const text=cm.getValue(); const bm=$('#edMarkBm').checked; ED.mk=ED.mk||{}; const list=ED.mk[ED.cur]=ED.mk[ED.cur]||[]; let n=0,m;
+ cm.operation(()=>{ re.lastIndex=0; while((m=re.exec(text))){ if(!m[0].length){ re.lastIndex++; continue; } const a=cm.posFromIndex(m.index), b=cm.posFromIndex(m.index+m[0].length); list.push(doc.markText(a,b,{className:'cm-mk'+style})); if(bm) bmSet(a.line,true); if(++n>=50000) break; } });
+ if(bm) bmSaveSoon(); toast(n?n.toLocaleString('de-DE')+' Treffer markiert'+(bm?' und mit Lesezeichen versehen':''):'Nichts gefunden'); }
+function edMarkClear(){ const l=ED.mk&&ED.mk[ED.cur]; if(l) l.forEach(x=>x.clear()); if(ED.mk) ED.mk[ED.cur]=[]; toast('Markierungen entfernt'); }
+/* Lesezeichen */
+function bmEl(){ const d=document.createElement('div'); d.className='bm-dot'; return d; }
+function bmHas(l){ const i=ED.cm.lineInfo(l); return !!(i&&i.gutterMarkers&&i.gutterMarkers.edBm); }
+function bmSet(l,on){ const cm=ED.cm; cm.setGutterMarker(l,'edBm',on?bmEl():null); if(on) cm.addLineClass(l,'background','bm-line'); else cm.removeLineClass(l,'background','bm-line'); }
+function bmLines(){ const cm=ED.cm, out=[]; if(!cm) return out; let i=0; cm.eachLine(h=>{ if(h.gutterMarkers&&h.gutterMarkers.edBm) out.push(i); i++; }); return out; }
+let bmT=0; function bmSaveSoon(){ clearTimeout(bmT); const id=ED.cur; bmT=setTimeout(()=>{ const it=Store.items[id]; if(!it||ED.cur!==id) return; it.bm=bmLines(); saveItem(it); },500); }
+function bmRestore(it){ ED.bmDone=ED.bmDone||{}; if(ED.bmDone[it.id]) return; ED.bmDone[it.id]=true; if(Array.isArray(it.bm)&&it.bm.length) ED.cm.operation(()=>it.bm.forEach(l=>{ if(l<=ED.cm.lastLine()) bmSet(l,true); })); }
+function bmGo(dir){ const ls=bmLines(); if(!ls.length){ toast('Keine Lesezeichen – setzen mit Strg+F2 oder Klick links neben die Zeilennummer'); return; } const c=ED.cm.getCursor().line; let t=dir>0?ls.find(x=>x>c):[...ls].reverse().find(x=>x<c); if(t==null) t=dir>0?ls[0]:ls[ls.length-1]; ED.cm.setCursor({line:t,ch:0}); ED.cm.scrollIntoView({line:t,ch:0},ED.cm.getScrollInfo().clientHeight/3); ED.cm.focus(); }
+function bmReplaceLines(keep,msg){ const cm=ED.cm; const set=new Set(bmLines()); const lines=cm.getValue().split('\n'); const out=lines.filter((_,i)=>keep(set.has(i))); if(out.length===lines.length){ toast('Keine Zeilen betroffen'); return; } cm.operation(()=>{ cm.eachLine(h=>{}); const last=cm.lastLine(); cm.replaceRange(out.join('\n'),{line:0,ch:0},{line:last,ch:cm.getLine(last).length},'+bm'); cm.clearGutter('edBm'); for(let i=0;i<=cm.lastLine();i++) cm.removeLineClass(i,'background','bm-line'); }); bmSaveSoon(); toast((lines.length-out.length).toLocaleString('de-DE')+' Zeilen gelöscht'+(msg||'')); }
+function bmCmd(c){ const cm=ED.cm; if(!cm||!curCode()){ toast('Keine Datei geöffnet'); return; }
+ switch(c){
+  case 'bmToggle': { const l=cm.getCursor().line; bmSet(l,!bmHas(l)); bmSaveSoon(); return; }
+  case 'bmNext': return bmGo(1);
+  case 'bmPrev': return bmGo(-1);
+  case 'bmClear': cm.operation(()=>{ bmLines().forEach(l=>bmSet(l,false)); }); bmSaveSoon(); toast('Alle Lesezeichen entfernt'); return;
+  case 'bmInvert': { const set=new Set(bmLines()); cm.operation(()=>{ for(let i=0;i<=cm.lastLine();i++) bmSet(i,!set.has(i)); }); bmSaveSoon(); return; }
+  case 'bmSearch': { const re=needRe(); if(!re) return; const r1=lineRe(re); let n=0; cm.operation(()=>{ for(let i=0;i<=cm.lastLine();i++) if(r1.test(cm.getLine(i))){ bmSet(i,true); n++; } }); bmSaveSoon(); toast(n.toLocaleString('de-DE')+' Zeilen mit Lesezeichen versehen'); return; }
+  case 'bmCopy': { const ls=bmLines(); if(!ls.length){ toast('Keine Lesezeichen'); return; } copyText(ls.map(l=>cm.getLine(l)).join('\n')); return; }
+  case 'bmNew': { const ls=bmLines(); if(!ls.length){ toast('Keine Lesezeichen'); return; } const src=curCode(); const it={id:uid(),type:'code',title:src.title.replace(/(\.[^.]+)?$/,' (Lesezeichen)$1'),content:ls.map(l=>cm.getLine(l)).join('\n'),eol:src.eol,enc:'UTF-8',bom:false,mode:src.mode,dirty:true,created:Date.now()}; saveItem(it,true); ED.cur=it.id; edOpen(it.id); toast(ls.length+' Zeilen in neue Datei übernommen'); return; }
+  case 'bmDel': return bmReplaceLines(has=>!has);
+  case 'bmDelOthers': return bmReplaceLines(has=>has,' – nur Zeilen mit Lesezeichen bleiben');
+ } }
+/* Gleiche Wörter hervorheben (wie „Smart Highlighting“) */
+let smT=0; function edSmartSoon(){ clearTimeout(smT); smT=setTimeout(edSmart,160); }
+function edSmart(){ const cm=ED.cm; if(!cm) return; if(ED.ovS){ cm.removeOverlay(ED.ovS); ED.ovS=null; } if(ED.opt.smart===false||!cm.somethingSelected()||cm.listSelections().length>1) return; const s=cm.getSelection(); if(s.length<2||s.length>120||!/^[\p{L}\p{N}_.\-@:]+$/u.test(s)) return; const r=new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
+ ED.ovS={token(st){ r.lastIndex=st.pos; const m=r.exec(st.string); if(m&&m.index===st.pos){ st.pos+=m[0].length; return 'smart'; } if(m) st.pos=m.index; else st.skipToEnd(); return null; }}; cm.addOverlay(ED.ovS); }
+/* Datei beobachten (tail -f) und neu laden */
+async function edReloadFrom(id,f,toEnd){ const it=Store.items[id], d=ED.docs[id]; if(!it||!d) return false; const bytes=new Uint8Array(await f.arrayBuffer()); let t=new TextDecoder(it.enc==='Windows-1252'?'windows-1252':'utf-8').decode(bytes); if(t.charCodeAt(0)===0xFEFF) t=t.slice(1); t=t.replace(/\r\n?/g,'\n'); ED.raw[id]=bytes; const old=d.getValue(); if(t===old) return false;
+ ED.swapping=true; if(t.startsWith(old)){ const last=d.lastLine(); d.replaceRange(t.slice(old.length),{line:last,ch:d.getLine(last).length},'+tail'); } else d.setValue(t); ED.swapping=false;
+ it.dirty=false; edPersist(id); if(ED.cur===id){ edStatus(); edSizeNow(); edTabs(); if(toEnd){ const l=d.lastLine(); ED.cm.scrollIntoView({line:l,ch:0}); } if($('#edSearch').classList.contains('open')) edHLSoon(); } return true; }
+function edTailUI(){ const on=!!(ED.tail&&ED.tail.id===ED.cur); const b=$('#edTailInd'); if(b){ b.style.display=ED.tail?'':'none'; b.textContent='● Beobachtet: '+(ED.tail&&Store.items[ED.tail.id]?Store.items[ED.tail.id].title:''); b.classList.toggle('on',on); } }
+async function edTail(){ const it=curCode(); if(!it){ toast('Keine Datei geöffnet'); return; }
+ if(ED.tail&&ED.tail.id===it.id){ clearInterval(ED.tail.t); ED.tail=null; edTailUI(); toast('Beobachten beendet'); return; }
+ const h=ED.handles[it.id]; if(!h){ toast('Beobachten geht nur, wenn die Datei auf office.kompassapps.de oder mit der HTML-Datei in Chrome/Edge über „Öffnen“ geöffnet wurde.'); return; }
+ if(it.dirty&&!(await confirmBox('Datei beobachten?','„'+it.title+'“ hat ungespeicherte Änderungen. Beim Beobachten wird immer der Stand von der Festplatte geladen.','Trotzdem beobachten'))) return;
+ if(ED.tail) clearInterval(ED.tail.t);
+ let last=0; try{ const f=await h.getFile(); last=f.lastModified; await edReloadFrom(it.id,f,true); }catch(e){ toast('Datei kann nicht gelesen werden'); return; }
+ const id=it.id; ED.tail={id,t:setInterval(async()=>{ try{ const f=await h.getFile(); if(f.lastModified===last) return; last=f.lastModified; await edReloadFrom(id,f,true); }catch(e){} },1500)};
+ edTailUI(); toast('„'+it.title+'“ wird beobachtet – neue Zeilen erscheinen automatisch unten'); }
+async function edReload(){ const it=curCode(); if(!it){ toast('Keine Datei geöffnet'); return; } const h=ED.handles[it.id]; if(!h){ toast('Neu laden geht nur bei Dateien, die auf office.kompassapps.de oder mit der HTML-Datei in Chrome/Edge geöffnet wurden.'); return; }
+ if(it.dirty&&!(await confirmBox('Von Festplatte neu laden?','Deine Änderungen an „'+it.title+'“ gehen dabei verloren.','Neu laden'))) return;
+ try{ const ch=await edReloadFrom(it.id,await h.getFile(),false); toast(ch?'Neu geladen':'Datei ist unverändert'); }catch(e){ toast('Datei kann nicht gelesen werden'); } }
+$('#edTailInd').onclick=()=>{ if(ED.tail){ if(ED.tail.id!==ED.cur&&Store.items[ED.tail.id]) edOpen(ED.tail.id); else edTail(); } };
+
 $('#edFind').addEventListener('input',edHLSoon);
-['#edCase','#edWord','#edRegex'].forEach(s=>$(s).addEventListener('change',edHighlight));
-$('#edFind').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); edFind(e.shiftKey); } else if(e.key==='Escape'){ e.preventDefault(); edShowSearch(false,false,true); } else if(e.key==='F3'){ e.preventDefault(); edFind(e.shiftKey); } });
+['#edCase','#edWord','#edSMode'].forEach(s=>$(s).addEventListener('change',edHighlight));
+$('#edFind').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(e.altKey) edFindDoc(); else edFind(e.shiftKey); } else if(e.key==='Escape'){ e.preventDefault(); edShowSearch(false,false,true); } else if(e.key==='F3'){ e.preventDefault(); edFind(e.shiftKey); } });
 $('#edRepl').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); if(e.ctrlKey||e.metaKey) edReplaceAll(); else edReplaceOne(); } else if(e.key==='Escape'){ e.preventDefault(); edShowSearch(false,false,true); } });
 async function edGoto(){ const cm=ED.cm; if(!cm||!curCode())return; const v=await ask('Gehe zu Zeile','Zeilennummer (1 – '+cm.lineCount().toLocaleString('de-DE')+')',String(cm.getCursor().line+1)); const n=parseInt(String(v||'').replace(/\D/g,'')); if(!n)return; const l=clamp(n-1,0,cm.lastLine()); cm.focus(); cm.setCursor({line:l,ch:0}); cm.scrollIntoView({line:l,ch:0},cm.getScrollInfo().clientHeight/2); }
 /* Zeilen- und Textfunktionen */
@@ -1739,7 +1924,7 @@ const numOf=s=>{ const m=/-?\d+(?:[.,]\d+)?/.exec(s); return m?parseFloat(m[0].r
 const sorted=(l,f)=>l.map((x,i)=>[x,i]).sort((a,b)=>f(a[0],b[0])||a[1]-b[1]).map(x=>x[0]);
 function needQuery(){ const re=edQuery(); if(!re||re==='bad'){ toast('Bitte zuerst oben einen Suchbegriff eingeben'); edShowSearch(false,true); return null; } return new RegExp(re.source,re.flags.replace('g','').replace('m','')); }
 function edCmd(c){
- const needFile=!['new','open','search','results','wrap','nums','bigger','smaller'].includes(c);
+ const needFile=!['new','open','search','results','wrap','nums','bigger','smaller','smart','findAll','findDir','replAllFiles','markClear'].includes(c);
  if(needFile&&(!ED.cm||!curCode())){ toast('Keine Datei geöffnet'); return; }
  const cm=ED.cm; const n=(a,b)=>b.toLocaleString('de-DE')+' Zeilen sortiert';
  switch(c){
@@ -1757,7 +1942,17 @@ function edCmd(c){
   case 'repl': return edReplaceOne();
   case 'replAll': return edReplaceAll();
   case 'findAll': return edFindAll();
-  case 'results': $('#edRes').classList.toggle('open'); if(!$('#edRes').innerHTML) $('#edRes').innerHTML='<div class="empty">Noch keine Suche – nutze „In allen Dateien“ im Suchfeld.</div>'; return;
+  case 'findDoc': return edFindDoc();
+  case 'findDir': return edFindDir();
+  case 'count': { edHistAdd(); edHighlight(); toast($('#edCount').textContent||'Keine Treffer'); return; }
+  case 'replAllFiles': return edReplaceAllFiles();
+  case 'mark1': case 'mark2': case 'mark3': case 'mark4': case 'mark5': return edMark(c.slice(4));
+  case 'markClear': return edMarkClear();
+  case 'bmToggle': case 'bmNext': case 'bmPrev': case 'bmClear': case 'bmInvert': case 'bmSearch': case 'bmCopy': case 'bmNew': case 'bmDel': case 'bmDelOthers': return bmCmd(c);
+  case 'smart': ED.opt.smart=ED.opt.smart===false; edSaveOpt(); edSmart(); toast('Gleiche Wörter hervorheben '+(ED.opt.smart!==false?'an':'aus')); return;
+  case 'tail': return edTail();
+  case 'reload': return edReload();
+  case 'results': if($('#edRes').classList.contains('open')) $('#edRes').classList.remove('open'); else resRender(); if(ED.cm) setTimeout(()=>ED.cm.refresh(),30); return;
   case 'sortAZ': return lineOp(l=>sorted(l,COLL.compare),n);
   case 'sortZA': return lineOp(l=>sorted(l,(a,b)=>COLL.compare(b,a)),n);
   case 'sortNum': return lineOp(l=>sorted(l,(a,b)=>{ const x=numOf(a),y=numOf(b); return x===y?0:x<y?-1:1; }),n);
